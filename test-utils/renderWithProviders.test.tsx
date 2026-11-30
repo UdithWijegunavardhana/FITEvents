@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useAppSelector } from '@/redux/hooks';
 import { fixtureEvents } from '../__fixtures__/events';
-import { renderWithProviders } from '../test-utils/renderWithProviders';
+import { renderWithProviders } from './renderWithProviders';
 
 function Probe() {
   const { mode } = useTheme();

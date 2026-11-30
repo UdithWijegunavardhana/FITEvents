@@ -4,8 +4,8 @@ import ReactTestRenderer from 'react-test-renderer';
 import { baseApi } from '@/api/baseApi';
 import { App } from '@/app/App';
 import { store } from '@/redux/store';
-import { fixtureStoredTokens } from '../__fixtures__/auth';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureStoredTokens } from '../../__fixtures__/auth';
+import { fixtureEvents } from '../../__fixtures__/events';
 
 function mockEventsResponse() {
   return jest.spyOn(globalThis, 'fetch').mockImplementation(() =>

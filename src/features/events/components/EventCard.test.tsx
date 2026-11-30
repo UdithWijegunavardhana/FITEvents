@@ -2,11 +2,11 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { BOOKMARK_LABELS } from '@/features/bookmarks/constants';
 import { bookmarksSagaActions } from '@/features/bookmarks/saga/bookmarksSagaActions';
 import { EventCard } from '@/features/events/components/EventCard';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureEvents } from '../../../../__fixtures__/events';
 import {
   createTestStore,
   renderWithProviders,
-} from '../test-utils/renderWithProviders';
+} from '../../../../test-utils/renderWithProviders';
 
 const [event] = fixtureEvents;
 

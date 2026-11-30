@@ -5,7 +5,7 @@ import { storage, StorageKeys } from '@/utils/storage';
 import {
   fixtureSignInResponse,
   fixtureStoredTokens,
-} from '../__fixtures__/auth';
+} from '../../../../__fixtures__/auth';
 
 function flushSaga() {
   return new Promise<void>(resolve => setTimeout(resolve, 0));

@@ -5,8 +5,8 @@ import { useGetEventsQuery } from '@/features/events/api/events.api';
 import { EVENTS_EMPTY, EVENTS_NO_MATCH } from '@/features/events/constants';
 import { HomeScreen } from '@/features/events/screens/HomeScreen';
 import { ROUTES } from '@/navigation/routes';
-import { fixtureEvents } from '../__fixtures__/events';
-import { renderWithProviders } from '../test-utils/renderWithProviders';
+import { fixtureEvents } from '../../../../__fixtures__/events';
+import { renderWithProviders } from '../../../../test-utils/renderWithProviders';
 
 jest.mock('@/features/events/api/events.api', () => ({
   useGetEventsQuery: jest.fn(),

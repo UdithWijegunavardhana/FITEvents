@@ -1,5 +1,5 @@
 import { filterEvents } from '@/features/events/utils/filterEvents';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureEvents } from '../../../../__fixtures__/events';
 
 const [workshop, talk] = fixtureEvents;
 

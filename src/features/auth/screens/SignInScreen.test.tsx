@@ -6,7 +6,7 @@ import { SignInScreen } from '@/features/auth/screens/SignInScreen';
 import {
   createTestStore,
   renderWithProviders,
-} from '../test-utils/renderWithProviders';
+} from '../../../../test-utils/renderWithProviders';
 
 function renderSignIn(store = createTestStore()) {
   return renderWithProviders(

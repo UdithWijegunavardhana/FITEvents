@@ -2,7 +2,7 @@ import { bookmarksSagaActions } from '@/features/bookmarks/saga/bookmarksSagaAct
 import { loadBookmarks } from '@/features/bookmarks/utils/bookmarksStorage';
 import { store } from '@/redux/store';
 import { storage } from '@/utils/storage';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureEvents } from '../../../../__fixtures__/events';
 
 const [first, second] = fixtureEvents;
 

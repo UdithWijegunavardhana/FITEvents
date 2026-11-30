@@ -2,7 +2,7 @@ import bookmarksReducer, {
   setBookmarks,
   toggleBookmark,
 } from '@/features/bookmarks/redux/bookmarksSlice';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureEvents } from '../../../../__fixtures__/events';
 
 const [first, second] = fixtureEvents;
 const initial = bookmarksReducer(undefined, { type: '@@INIT' });

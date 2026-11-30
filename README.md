@@ -135,7 +135,7 @@ On Event Detail, a bookmarked event has a **Remind me 30 min before** button. It
 
 ### Testing (from S5)
 
-**Jest and React Native Testing Library.** `yarn test` runs every test in `__tests__/`: unit tests for the pure logic and reducers, and component tests for screens. Component tests render through `renderWithProviders` in [test-utils/renderWithProviders.tsx](test-utils/renderWithProviders.tsx), which wraps the screen in a fresh Redux store (no sagas) and the `ThemeProvider`. Pass `preloadedState` to start from a known state, or your own `store` to spy on `dispatch`. Test data lives in `__fixtures__/`.
+**Jest and React Native Testing Library.** `yarn test` runs every `*.test.ts(x)` file, each placed next to the file it tests: unit tests for the pure logic and reducers, and component tests for screens. Component tests render through `renderWithProviders` in [test-utils/renderWithProviders.tsx](test-utils/renderWithProviders.tsx), which wraps the screen in a fresh Redux store (no sagas) and the `ThemeProvider`. Pass `preloadedState` to start from a known state, or your own `store` to spy on `dispatch`. Test data lives in `__fixtures__/`.
 
 RNTL 14 is async: `await render(...)` and `await fireEvent.press(...)`. It needs `test-renderer`, so the existing tests that still use `react-test-renderer` keep working next to it.
 
@@ -186,7 +186,7 @@ src/
   services/     secure storage (Keychain)
   theme/        colours (light/dark), spacing, typography, radius
   utils/        storage (MMKV) and helpers
-__tests__/      Jest unit and component tests
+(*.test.ts[x])   Jest tests, next to the file they test
 __fixtures__/   test data
 test-utils/     renderWithProviders and other test helpers
 e2e/flows/      Maestro flows

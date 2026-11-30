@@ -6,8 +6,8 @@ import { baseApi } from '@/api/baseApi';
 import { App } from '@/app/App';
 import { loginSuccess, logout } from '@/features/auth/redux/authSlice';
 import { store } from '@/redux/store';
-import { fixtureStoredTokens } from '../__fixtures__/auth';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureStoredTokens } from '../../__fixtures__/auth';
+import { fixtureEvents } from '../../__fixtures__/events';
 
 const EVENT_LINK = 'fitevents://event/evt-001';
 
