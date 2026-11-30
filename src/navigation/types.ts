@@ -13,6 +13,7 @@ export type AuthStackParamList = {
 export type HomeStackParamList = {
   [ROUTES.HOME]: undefined;
   [ROUTES.EVENT_DETAIL]: { eventId: string };
+  [ROUTES.LIVE_UPDATES]: undefined;
 };
 
 export type RootTabParamList = {
