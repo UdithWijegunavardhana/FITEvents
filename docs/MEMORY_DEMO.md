@@ -5,7 +5,7 @@
 | Commit | What it is |
 |---|---|
 | `leak: add LiveUpdatesScreen` | the leaky screen. Each leak is marked `// LEAK:` in the code |
-| `fix: clean up LiveUpdatesScreen` | the same screen, fixed. It also adds `__tests__/LiveUpdatesScreen.test.tsx`, which fails on the leaky version |
+| `fix: clean up LiveUpdatesScreen` | the same screen, fixed. It also adds `LiveUpdatesScreen.test.tsx` next to the screen, which fails on the leaky version |
 
 This branch is a demo. Do not merge it into `main`.
 
