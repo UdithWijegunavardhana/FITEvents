@@ -55,6 +55,7 @@
     "@react-native/jest-preset": "0.87.1",
     "@react-native/metro-config": "0.87.1",
     "@react-native/typescript-config": "0.87.1",
+    "@testing-library/react-native": "14.1.0",
     "@types/jest": "29.5.14",
     "@types/react": "19.3.0",
     "@types/react-test-renderer": "19.3.0",
@@ -68,6 +69,7 @@
     "prettier": "2.8.8",
     "qrcode": "1.5.4",
     "react-test-renderer": "19.2.3",
+    "test-renderer": "1.2.0",
     "typescript": "6.0.3"
   },
   "engines": {
