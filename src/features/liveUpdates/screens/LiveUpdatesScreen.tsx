@@ -3,12 +3,14 @@ import {
   AppState,
   FlatList,
   Image,
+  PixelRatio,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 import {
   LIVE_UPDATES_LABELS,
+  MAX_CACHED_UPDATES,
   PHOTO_COUNT,
   PHOTO_SIZE,
   UPDATE_INTERVAL_MS,
@@ -18,7 +20,6 @@ import {
 import type { LiveUpdate } from '@/features/liveUpdates/types';
 import { radius, spacing, typography, useColors } from '@/theme';
 
-// LEAK: module-level array that only ever grows. It outlives the screen, so every update ever received stays in memory.
 const updateCache: LiveUpdate[] = [];
 let nextUpdateId = 1;
 
@@ -34,9 +35,10 @@ function createUpdate(): LiveUpdate {
   };
 }
 
-// LEAK: full-resolution photos (2400 x 1600) that are only shown as 96 x 96 thumbnails. Each one is decoded at its full size.
+const PHOTO_PIXELS = PixelRatio.getPixelSizeForLayoutSize(PHOTO_SIZE);
+
 const photoUri = (index: number) =>
-  `https://picsum.photos/seed/live-update-${index}/2400/1600`;
+  `https://picsum.photos/seed/live-update-${index}/${PHOTO_PIXELS}/${PHOTO_PIXELS}`;
 
 const photos = Array.from({ length: PHOTO_COUNT }, (_, index) => index);
 
@@ -50,16 +52,22 @@ export function LiveUpdatesScreen() {
   );
 
   useEffect(() => {
-    // LEAK: the interval is never cleared. After you leave the screen it keeps running, and every visit starts one more.
-    setInterval(() => {
+    const intervalId = setInterval(() => {
       updateCache.push(createUpdate());
+      if (updateCache.length > MAX_CACHED_UPDATES) {
+        updateCache.splice(0, updateCache.length - MAX_CACHED_UPDATES);
+      }
       setLatest(updateCache.slice(-VISIBLE_UPDATES));
       setReceivedCount(nextUpdateId - 1);
       setCachedCount(updateCache.length);
     }, UPDATE_INTERVAL_MS);
 
-    // LEAK: the subscription is thrown away, so the listener is never removed. It keeps setAppState, and with it this whole screen, alive.
-    AppState.addEventListener('change', setAppState);
+    const subscription = AppState.addEventListener('change', setAppState);
+
+    return () => {
+      clearInterval(intervalId);
+      subscription.remove();
+    };
   }, []);
 
   return (
@@ -109,6 +117,7 @@ export function LiveUpdatesScreen() {
               testID={`live-updates-photo-${index}`}
               source={{ uri: photoUri(index) }}
               accessibilityLabel={LIVE_UPDATES_LABELS.photo(index)}
+              resizeMethod="resize"
               style={[styles.photo, { backgroundColor: colors.border }]}
             />
             <Text style={{ color: colors.text }}>

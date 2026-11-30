@@ -12,6 +12,7 @@ export const LIVE_UPDATES_LABELS = {
 
 export const UPDATE_INTERVAL_MS = 1000;
 export const UPDATE_PAYLOAD_SIZE = 1000;
+export const MAX_CACHED_UPDATES = 50;
 export const VISIBLE_UPDATES = 3;
 export const PHOTO_COUNT = 10;
 export const PHOTO_SIZE = 96;
