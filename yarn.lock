@@ -2643,6 +2643,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@shopify/flash-list@npm:2.3.3":
+  version: 2.3.3
+  resolution: "@shopify/flash-list@npm:2.3.3"
+  peerDependencies:
+    "@babel/runtime": "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/c94af22f8b034d9f24e8ea3628ac20597cdb00f8c250d24a8e7adb86bc2a41cf10234c2fd87315bf7a34211db87d7eba40bddda610847cb6afedd2d6a1a3ffe5
+  languageName: node
+  linkType: hard
+
 "@sideway/address@npm:^4.1.5":
   version: 4.1.5
   resolution: "@sideway/address@npm:4.1.5"
@@ -3066,6 +3077,7 @@ __metadata:
     "@react-navigation/native": "npm:7.5.1"
     "@react-navigation/native-stack": "npm:7.21.0"
     "@reduxjs/toolkit": "npm:2.14.0"
+    "@shopify/flash-list": "npm:2.3.3"
     "@testing-library/react-native": "npm:14.1.0"
     "@types/jest": "npm:29.5.14"
     "@types/react": "npm:19.3.0"

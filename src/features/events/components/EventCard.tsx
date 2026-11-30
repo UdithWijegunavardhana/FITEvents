@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, EVENT_CARD_HINT } from '@/features/events/constants';
 import type { FitEvent } from '@/features/events/types';
 import { formatShortDate } from '@/features/events/utils/formatDate';
 import { radius, spacing, typography, useColors } from '@/theme';
+import { memo } from 'react';
 import {
   Image,
   Platform,
@@ -15,10 +16,10 @@ import {
 
 type EventCardProps = {
   event: FitEvent;
-  onPress: () => void;
+  onPress: (eventId: string) => void;
 };
 
-export function EventCard({ event, onPress }: Readonly<EventCardProps>) {
+function EventCardBase({ event, onPress }: Readonly<EventCardProps>) {
   const colors = useColors();
   const date = formatShortDate(event.startsAt);
 
@@ -31,7 +32,7 @@ export function EventCard({ event, onPress }: Readonly<EventCardProps>) {
           CATEGORY_LABELS[event.category]
         }, ${date}, ${event.venue}`}
         accessibilityHint={EVENT_CARD_HINT}
-        onPress={onPress}
+        onPress={() => onPress(event.id)}
         style={({ pressed }) => [
           styles.card,
           {
@@ -67,6 +68,11 @@ export function EventCard({ event, onPress }: Readonly<EventCardProps>) {
     </View>
   );
 }
+
+// MEMO: the profiler showed every visible card (plus its BookmarkToggle, Tag, Image and Icon)
+// re-rendering on each search keystroke and chip tap, only because HomeScreen re-rendered.
+// A card only needs to render again when its own event changes.
+export const EventCard = memo(EventCardBase);
 
 const styles = StyleSheet.create({
   card: {

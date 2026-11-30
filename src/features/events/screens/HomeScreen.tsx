@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlashList } from '@shopify/flash-list';
+import { useCallback, useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { getErrorMessage } from '@/api/errors';
 import { EmptyState } from '@/components/EmptyState';
 import { ErrorState } from '@/components/ErrorState';
@@ -39,6 +40,14 @@ export function HomeScreen({
     [events, category, query],
   );
 
+  // MEMO: EventCard is memoised, so onPress must keep the same identity between renders.
+  // An inline arrow function here would create a new onPress for every card on every
+  // keystroke and defeat React.memo. The card passes its own id back instead.
+  const openEvent = useCallback(
+    (eventId: string) => navigation.navigate(ROUTES.EVENT_DETAIL, { eventId }),
+    [navigation],
+  );
+
   const isRefreshing = isFetching && !isLoading;
   const isFiltering = category !== null || query.trim() !== '';
   const emptyText = isFiltering ? EVENTS_NO_MATCH : EVENTS_EMPTY;
@@ -69,17 +78,14 @@ export function HomeScreen({
         <CategoryFilter selected={category} onSelect={setCategory} />
       </View>
 
-      <FlatList
+      <FlashList
         testID="event-list"
         data={visibleEvents}
         keyExtractor={item => item.id}
         renderItem={({ item }) => (
-          <EventCard
-            event={item}
-            onPress={() =>
-              navigation.navigate(ROUTES.EVENT_DETAIL, { eventId: item.id })
-            }
-          />
+          <View style={styles.item}>
+            <EventCard event={item} onPress={openEvent} />
+          </View>
         )}
         ListEmptyComponent={
           <EmptyState
@@ -107,8 +113,10 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   listContent: {
-    flexGrow: 1,
-    padding: spacing.lg,
-    gap: spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.lg,
+  },
+  item: {
+    paddingBottom: spacing.lg,
   },
 });

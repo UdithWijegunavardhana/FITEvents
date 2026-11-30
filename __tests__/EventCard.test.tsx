@@ -26,6 +26,7 @@ describe('EventCard', () => {
     await fireEvent.press(screen.getByTestId(`event-card-${event.id}`));
 
     expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onPress).toHaveBeenCalledWith(event.id);
   });
 
   test('dispatches a bookmark toggle when the bookmark is pressed', async () => {
