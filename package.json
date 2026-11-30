@@ -8,6 +8,7 @@
     "android:prod": "react-native run-android --mode prodDebug",
     "android:qa": "react-native run-android --mode qaDebug --appIdSuffix qa",
     "android:uat": "react-native run-android --mode uatDebug --appIdSuffix uat",
+    "e2e": "maestro test e2e/flows",
     "ios": "yarn ios:dev",
     "ios:dev": "react-native run-ios --scheme FITEvents-Dev --mode Debug-Dev",
     "ios:prod": "react-native run-ios --scheme FITEvents-Prod --mode Debug-Prod",

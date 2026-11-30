@@ -1,0 +1,48 @@
+appId: com.fitevents.dev
+name: Sign in, bookmark an event and find it in the Bookmarks tab
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+
+- assertVisible:
+    id: sign-in-screen
+- tapOn:
+    id: sign-in-username
+- inputText: emilys
+- tapOn:
+    id: sign-in-password
+- inputText: emilyspass
+- tapOn:
+    id: sign-in-submit
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: Not Now
+          optional: true
+
+- extendedWaitUntil:
+    visible:
+      id: event-list
+    timeout: 20000
+
+- tapOn:
+    id: event-card-.*
+- assertVisible:
+    id: event-detail-screen
+- scroll
+- tapOn:
+    id: bookmark-button
+- assertVisible: Bookmarked
+
+- tapOn:
+    id: tab-bookmarks
+- assertVisible:
+    id: bookmarks-screen
+- assertNotVisible:
+    id: bookmarks-empty
+- assertVisible:
+    id: event-card-.*
