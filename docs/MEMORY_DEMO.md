@@ -59,7 +59,9 @@ A quick number without snapshots: in the DevTools **Console** run
 gc(); HermesInternal.getInstrumentedStats().js_allocatedBytes / 1048576;
 ```
 
-It prints the live JS heap in MB.
+It prints the live JS heap in MB. Type it as one line, with a lowercase `a` in `js_allocatedBytes`.
+
+The first time you paste into the Console, DevTools shows a warning and blocks the paste. Type `allow pasting`, press Enter, then paste again. That is DevTools' own safety check, not an app error.
 
 ## 4. Native memory: Android Studio Profiler
 
