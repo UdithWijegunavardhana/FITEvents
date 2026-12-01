@@ -41,7 +41,7 @@ The numbers in section 5 were measured. The panel names and the retainer chain b
 
 1. Press **`j`** in the Metro terminal to open React Native DevTools, then open the **Memory** panel.
 2. Choose **Heap snapshot**.
-3. Stay on **Home**. Click the trash can icon (**Collect garbage**), then **Take snapshot**. This is Snapshot 1, the baseline.
+3. Stay on **Home**. Click the broom icon, the last icon in the toolbar at the top left (**Collect garbage**; do not click the crossed circle, that deletes your snapshots), then **Take snapshot**. This is Snapshot 1, the baseline.
 4. In the app, open Live updates and leave it again, four times. Stay on Home for 30 seconds.
 5. Click **Collect garbage** again, then **Take snapshot**. This is Snapshot 2.
 6. With Snapshot 2 selected, change the view from **Summary** to **Comparison** and compare it to Snapshot 1.
@@ -49,8 +49,8 @@ The numbers in section 5 were measured. The panel names and the retainer chain b
 
 What you should see on the leaky version:
 
-- Large positive deltas for `Object`, `(string)` and `(array)`. Each update holds 1,000 small records, so every update adds about a thousand objects and a thousand strings.
-- Click an `Object` and open the **Retainers** panel at the bottom. Follow the chain upward: it ends in the array that the screen's module keeps (`updateCache`) and in the `setInterval` callback.
+- Large positive deltas for `(string)` and `JSObject(index, label)`. Each update holds 1,000 small records, so every update adds a thousand objects and a thousand strings. In our run, 275 updates were held and the `JSObject(index, label)` row showed +275,000 with `# Deleted` at 0, and `JSObject(id, receivedAt, payload)` showed +275.
+- Expand `JSObject(id, receivedAt, payload)`, click one instance and look at the **Retainers** panel at the bottom (it stays empty until an object is selected). Follow the chain upward: it ends in the array that the screen's module keeps (`updateCache`) and in the `setInterval` callback.
 - Take a Snapshot 3 after another 30 seconds on Home. The deltas keep growing even though nothing is on screen.
 
 A quick number without snapshots: in the DevTools **Console** run
