@@ -6,6 +6,19 @@ The scenario: type in the search box, clear it, switch the category chips, scrol
 
 ## 1. Before you start
 
+- Pick the branch for the recording. Reload the app after each checkout (`r` in the Metro terminal).
+
+  | Branch | Home | Use |
+  |---|---|---|
+  | `s5-profiling-before` | `FlatList`, `EventCard` not memoised | record the baseline (sections 5 and 6) |
+  | `s5-profiling-after` | `FlashList`, `EventCard` memoised, stable `onPress` | record the fix (sections 7 and 8) |
+
+  ```sh
+  git checkout s5-profiling-before
+  git checkout s5-profiling-after
+  ```
+
+  This guide lives on `s5` and `s5-profiling-after`. The `before` branch is the code from before the fix, so it does not contain this file.
 - Use a **dev build** on a simulator or emulator (`yarn ios:dev` or `yarn android:dev`). DevTools and the Dev Menu are disabled in release builds.
 - Run the mock API (`yarn mock`) and Metro (`yarn start`). On Android also run `adb reverse tcp:3001 tcp:3001`.
 - Sign in (`emilys` / `emilyspass`) and stay on the **Home** tab with the list scrolled to the top.
