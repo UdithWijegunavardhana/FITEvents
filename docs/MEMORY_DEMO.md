@@ -1,13 +1,13 @@
 # Memory demo: find the leak, then fix it
 
-`LiveUpdatesScreen` has four leaks on purpose. The branch `s5-leak-demo` has two commits so you can compare before and after:
+`LiveUpdatesScreen` has four leaks on purpose. Two branches let you compare before and after:
 
-| Commit | What it is |
+| Branch | What it is |
 |---|---|
-| `leak: add LiveUpdatesScreen` | the leaky screen. Each leak is marked `// LEAK:` in the code |
-| `fix: clean up LiveUpdatesScreen` | the same screen, fixed. It also adds `LiveUpdatesScreen.test.tsx` next to the screen, which fails on the leaky version |
+| `s5-leak-demo-before` | the leaky screen. Each leak is marked `// LEAK:` in the code |
+| `s5-leak-demo-after` | the same screen, fixed. It also adds `LiveUpdatesScreen.test.tsx` next to the screen, which fails on the leaky version |
 
-This branch is a demo. Do not merge it into `main`.
+Both branches contain this guide. They are demos. Do not merge them into `main`.
 
 ## 1. Before you start
 
@@ -17,8 +17,8 @@ This branch is a demo. Do not merge it into `main`.
 - Switch between the two versions with:
 
   ```sh
-  git checkout ':/^leak: add LiveUpdatesScreen'
-  git checkout ':/^fix: clean up LiveUpdatesScreen'
+  git checkout s5-leak-demo-before
+  git checkout s5-leak-demo-after
   ```
 
   After switching, reload the app (`r` in the Metro terminal) so you start from a fresh JS runtime.
