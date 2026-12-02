@@ -20,7 +20,7 @@ The scenario: type in the search box, clear it, switch the category chips, scrol
 
   This guide lives on `s5` and `s5-profiling-after`. The `before` branch is the code from before the fix, so it does not contain this file.
 - Use a **dev build** on a simulator or emulator (`yarn ios:dev` or `yarn android:dev`). DevTools and the Dev Menu are disabled in release builds.
-- Run the mock API (`yarn mock`) and Metro (`yarn start`). On Android also run `adb reverse tcp:3001 tcp:3001`.
+- Run the mock API (`yarn mock`) and Metro (`yarn start`).
 - Sign in (`emilys` / `emilyspass`) and stay on the **Home** tab with the list scrolled to the top.
 - Remove any bookmarks, so each recording starts from the same state.
 

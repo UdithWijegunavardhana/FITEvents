@@ -73,8 +73,7 @@ The first Android build takes several minutes. Later builds are much faster.
 The app loads events from a local mock server. Start it in its own terminal and keep it running:
 
 ```sh
-yarn mock             # http://localhost:3001
-adb reverse tcp:3001 tcp:3001   # Android emulator only, once per emulator start
+yarn mock             # http://localhost:3001 (the Android emulator reaches it as 10.0.2.2 automatically)
 ```
 
 iOS simulators reach it at `localhost` directly. See [docs/API.md](docs/API.md) for the endpoints, and for `?_delay=` and `?_fail=1`, which help demo loading and error states.
@@ -146,7 +145,7 @@ RNTL 14 is async: `await render(...)` and `await fireEvent.press(...)`. It needs
    - Windows: download the latest zip from the [Maestro releases](https://github.com/mobile-dev-inc/maestro/releases), extract it and add its `bin` folder to `Path`. Windows can run the Android flows only.
    - Check it with `maestro --version`. The [install guide](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli) covers the other options.
 2. Get the app and its backend running:
-   - `yarn mock` in one terminal, and `adb reverse tcp:3001 tcp:3001` for an Android emulator
+   - `yarn mock` in one terminal
    - `yarn start` in a second terminal
    - `yarn ios:dev` or `yarn android:dev` once, so the dev app is installed on the simulator or emulator
 3. Run the flows with `yarn e2e`. With more than one device running, Maestro picks the first one it finds. To run one flow, or to pick a device when more than one is running: `maestro test e2e/flows/bookmark.yaml --device <id>`.
