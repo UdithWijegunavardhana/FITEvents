@@ -11,7 +11,7 @@ Both branches contain this guide. They are demos. Do not merge them into `main`.
 
 ## 1. Before you start
 
-- Dev build on the Android emulator (`yarn android:dev`), Metro (`yarn start`), mock API (`yarn mock`, plus `adb reverse tcp:3001 tcp:3001`). Sign in.
+- Dev build on the Android emulator (`yarn android:dev`), Metro (`yarn start`), mock API (`yarn mock`; the emulator reaches it without `adb reverse`). Sign in.
 - Open the screen: **Profile** tab > **Live updates (memory demo)**. It opens inside the Home stack, so the back arrow unmounts it.
 - The screen shows three numbers: **Updates received**, **Updates in memory** and the app state, then a list of 10 photos.
 - Switch between the two versions with:
