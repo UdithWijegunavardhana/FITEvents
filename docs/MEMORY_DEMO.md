@@ -65,13 +65,25 @@ The first time you paste into the Console, DevTools shows a warning and blocks t
 
 ## 4. Native memory: Android Studio Profiler
 
-Photos are not JavaScript objects. The decoded pixels live in native memory, which is Android Studio's job. (We did not run these steps in Android Studio ourselves. The labels differ between Android Studio versions, so use the names below as a guide. The terminal numbers in the box underneath were measured.)
+Photos are not JavaScript objects. The decoded pixels live in native memory, which is Android Studio's job.
 
-1. Open the `android/` folder in Android Studio and run the dev app on the emulator, or attach to the running one.
-2. Open **View > Tool Windows > Profiler** (in newer versions: **Profiler**, then start a task for the process `com.fitevents.dev`).
-3. Open the **Memory** view. Watch the categories **Java**, **Native**, **Graphics**, **Code** and **Others**. Bitmaps from the app's image loader count as **Native**.
-4. Stay on Home and note the line. Open Live updates, wait until the photos have loaded, and note the jump in **Native**.
-5. Go back to Home. In the leaky version it stays high. For object-level detail use **Capture heap dump** (Java objects) or **Record native allocations**.
+This section is written for the task-based Profiler of current Android Studio (the Home screen with a list of tasks). We opened the Profiler and took a **Heap Dump** ourselves. We did not run the other tasks, so check them once before the lecture. The terminal numbers under "The same numbers without Android Studio" were measured.
+
+1. Start the dev app on the Android emulator and open **Live updates** so the photos load. Keep the app running: some tasks cannot start a process and fail with "The selected task does not support 'Start profiler task from process start'".
+2. Open the **Profiler** tool window (in the bottom bar, or **View > Tool Windows > Profiler**) and stay on its **Home** tab.
+3. In the process list, select `com.fitevents.dev`. It must show a PID. If it says **Not running**, start the app first.
+4. Set **Start profiler task from** at the bottom to the running process (live, not **Process start**).
+5. Pick a task and click **Start profiler task**:
+   - **View Live Telemetry**: a quick line chart of memory over time. Use it to watch the line while you open and leave Live updates.
+   - **Track Memory Consumption, Native Allocations**: native memory, which is where the photo pixels are. This is the best task for the photos.
+   - **Analyze Memory Usage, Heap Dump**: a one-time dump of Java and Kotlin objects. Set **Heap** to `App`, then look at the **`Bitmap`** row. Its **Native Size** is the decoded image data. In one dump of ours, `Bitmap` had 6 allocations and a native size of about 5.5 MB.
+6. Take the same task on `s5-leak-demo-before` and on `s5-leak-demo-after`, with Live updates open and the photos loaded each time. Compare the **`Bitmap` native size** (or the native line in the telemetry). Reload the app after each checkout.
+
+Two things the Profiler will not show:
+- **The JS leak.** Hermes keeps its heap in its own memory, so the Java heap dump shows no growth for `updateCache` or the intervals. That is what section 3 is for.
+- **"Leaks: 0".** The Heap Dump's leak count only flags destroyed Activities and Fragments. It does not mean the app has no leak. Do not use it as proof either way.
+
+**Find Memory Leaks with LeakCanary** also appears in the task list. We do not use it here, because our leaks are JavaScript objects, not Android Activities.
 
 The same numbers without Android Studio:
 
@@ -81,7 +93,7 @@ adb shell dumpsys meminfo com.fitevents.dev
 
 Look at `Native Heap`, `Java Heap` and `TOTAL PSS` in the **App Summary**.
 
-Notice what Android Studio does not show well: the JS leak. Hermes keeps its heap in its own memory, so in our 30-second windows the total barely moved (see the table) while the live JS heap doubled. That is why the demo uses both tools: heap snapshots for JavaScript, the profiler for images and native code.
+In our 30-second windows the total barely moved (see the table) while the live JS heap doubled. That is why the demo uses both tools: heap snapshots for JavaScript, the profiler for images and native code.
 
 ## 5. What we measured
 
