@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <defs></defs>
+  <rect width="108" height="108" fill="#8A1538"/>
+  <g>
+    <g transform="translate(54 54) scale(1.4) translate(-54 -54)">
+    <g transform="translate(0 4)">
+      <rect x="44" y="34" width="4" height="8" rx="2" fill="#FFFFFF"/>
+      <rect x="60" y="34" width="4" height="8" rx="2" fill="#FFFFFF"/>
+      <rect x="37" y="38" width="34" height="28" rx="5" fill="#FFFFFF"/>
+      <rect x="37" y="46" width="34" height="2" fill="#8A1538"/>
+      <text x="54" y="61" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold"
+        text-anchor="middle" fill="#8A1538">FIT</text>
+    </g>
+    </g>
+  </g>
+</svg>

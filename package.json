@@ -1,6 +1,6 @@
 {
   "name": "FITEvents",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "yarn android:dev",
@@ -9,6 +9,7 @@
     "android:qa": "react-native run-android --mode qaDebug --appIdSuffix qa",
     "android:uat": "react-native run-android --mode uatDebug --appIdSuffix uat",
     "e2e": "maestro test e2e/flows",
+    "icons": "node scripts/icons.js",
     "ios": "yarn ios:dev",
     "ios:dev": "react-native run-ios --scheme FITEvents-Dev --mode Debug-Dev",
     "ios:prod": "react-native run-ios --scheme FITEvents-Prod --mode Debug-Prod",
@@ -21,7 +22,8 @@
     "postinstall": "husky && patch-package",
     "start": "react-native start",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "version:bump": "node scripts/version.js"
   },
   "dependencies": {
     "@react-native-vector-icons/ionicons": "14.0.0",
@@ -29,6 +31,7 @@
     "@react-navigation/native": "7.5.1",
     "@react-navigation/native-stack": "7.21.0",
     "@reduxjs/toolkit": "2.14.0",
+    "@sentry/react-native": "8.36.0",
     "@shopify/flash-list": "2.3.3",
     "react": "19.2.3",
     "react-hook-form": "7.91.0",
@@ -71,6 +74,7 @@
     "prettier": "2.8.8",
     "qrcode": "1.5.4",
     "react-test-renderer": "19.2.3",
+    "sharp": "0.35.5",
     "test-renderer": "1.2.0",
     "typescript": "6.0.3"
   },

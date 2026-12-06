@@ -68,11 +68,14 @@ Checkpoints:
 Branch `s5-leak-demo` (from `s5-end`, never merged into `main`): `LiveUpdatesScreen` with an uncleared interval, listener and module-level cache (intentionally leaky) + full-resolution image list. The fix is a follow-up commit on the same branch so before and after can be compared. `docs/MEMORY_DEMO.md` has the heap snapshot steps.
 
 ## S6 — Shipping
+Built on branch `s6`. `docs/RELEASE.md` is the step-by-step release checklist, including everything that needs an Apple, Google or Sentry account.
+
 Checkpoints:
-1. App icons + splash per environment; version/build number strategy.
-2. Android release signing (keystore outside repo), `bundleProdRelease` AAB.
-3. iOS archive config for the prod scheme.
-4. GitHub Actions: lint, typecheck, test on every PR; Android release build on tag.
-5. Fastlane lanes: `android beta` (Play internal track), `ios beta` (TestFlight).
-6. Crash reporting (Sentry or Crashlytics) with a test crash.
+1. Versioning: semver `versionName` / `MARKETING_VERSION`, an always-increasing build number (`versionCode` / `CURRENT_PROJECT_VERSION`) shared by both platforms and all environments. `yarn version:bump <major|minor|patch|build>` (`scripts/version.js`) updates `build.gradle`, `project.pbxproj` and `package.json` together.
+2. Icons and splash per environment: `yarn icons` (`scripts/icons.js`, sharp 0.35.5) draws the icon from one SVG layout; dev, qa and uat carry an orange, blue or purple band. Android flavor `mipmap-*` overrides plus an adaptive icon and the Android 12+ system splash; iOS `AppIcon-*` sets and `LaunchScreen-*` storyboards picked per build configuration. No splash library.
+3. Android release: `targetSdk` 36 meets Google Play's requirement, 16 KB page-size alignment checked on every 64-bit `.so`, upload keystore documented. `./gradlew bundleProdRelease` / `assembleProdRelease` sign with a local `android/keystore.properties` (never committed).
+4. iOS release: the `FITEvents-Prod` scheme archives `Release-Prod` (checked with an unsigned `xcodebuild archive`); `ITSAppUsesNonExemptEncryption` is `false`. Signing in Xcode is documented.
+5. GitHub Actions: `ci.yml` (lint, typecheck, test on every PR and push to `main`) and `release.yml` (on `v*` tags: checks the secrets and the tag against the version, builds the prodRelease AAB with a base64 keystore from secrets, refuses a debug-signed bundle, uploads it as an artifact).
+6. Fastlane 2.242.0 (own `fastlane/Gemfile`, Ruby 3.2+): `android beta` (Play internal track, optionally from an existing AAB) and `ios beta` (TestFlight), secrets from environment variables only.
+7. Crash reporting: Sentry (`@sentry/react-native` 8.36.0) for prod and uat only (enabled by `SENTRY_DSN` in the `.env` file). Release builds upload the Hermes source map when `SENTRY_AUTH_TOKEN` is set; `release.yml` requires it. A debug-only Test crash button on Profile.
 - Tag: `s6-end`
