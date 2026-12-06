@@ -145,3 +145,47 @@ Google Play signs the app that users install with the **app signing key**, which
 - [ ] Optional: install the APK on a device with `adb install app/build/outputs/apk/prod/release/app-prod-release.apk`. It talks to the API in `.env.prod`.
 
 The APK is large (about 100 MB) because it carries native libraries for four CPU types. Play builds a smaller APK for each device from the bundle, so users download far less.
+
+## 4. iOS release build
+
+### What the repo already does
+
+- **Scheme.** `FITEvents-Prod` (shared, in `ios/FITEvents.xcodeproj/xcshareddata/xcschemes/`) runs `Debug-Prod` and archives `Release-Prod`. `Release-Prod` builds `com.fitevents` with the plain icon, version and build number from section 1, and the API URLs from `.env.prod`.
+- **JavaScript.** A release build bundles the JavaScript and compiles it to Hermes bytecode inside the app, so it does not need Metro.
+- **Export compliance.** `Info.plist` sets `ITSAppUsesNonExemptEncryption` to `false`. The app only uses the encryption built into iOS (HTTPS), so App Store Connect stops asking the export compliance question for every build.
+- **Not in the repo: signing.** The project has no team and no certificates. Each developer signs with their own Apple account, set once in Xcode as below.
+
+### Checklist: accounts (once)
+
+- [ ] Join the [Apple Developer Program](https://developer.apple.com/programs/) (paid, yearly). A free Apple ID can run the app on your own phone but cannot upload to TestFlight or the App Store.
+- [ ] In Xcode, **Settings > Accounts**, add that Apple ID.
+- [ ] In [App Store Connect](https://appstoreconnect.apple.com), **Apps > + > New App**: platform iOS, name `FIT Events`, bundle ID `com.fitevents` (it appears in the list after the first Xcode signing step below), SKU `fitevents`. Do the same later for `com.fitevents.uat` if testers need UAT builds on TestFlight.
+
+### Checklist: signing in Xcode (once per machine)
+
+- [ ] Make sure `.env.prod` exists in the repo root (copy `.env.example` and set the prod URLs). The build reads it.
+- [ ] `cd ios && bundle exec pod install`, then open `ios/FITEvents.xcworkspace` (the workspace, not the `.xcodeproj`).
+- [ ] Select the **FITEvents** project, the **FITEvents** target, then the **Signing & Capabilities** tab, and keep the **All** filter selected so the change applies to every configuration.
+- [ ] Tick **Automatically manage signing** and pick your **Team**. Xcode registers the bundle IDs and creates the certificate and profiles.
+- [ ] Switch the filter to **Release-Prod** and check that the bundle identifier is `com.fitevents` and that there is no red error.
+- [ ] Xcode writes your team ID (`DEVELOPMENT_TEAM`) into `project.pbxproj`. A team ID is not a secret, so commit it if everyone on the project uses the same team, otherwise leave it uncommitted.
+
+### Checklist: archive and upload
+
+- [ ] Bump the version (section 1). App Store Connect refuses a build number it has already seen.
+- [ ] In Xcode, choose the scheme **FITEvents-Prod** and the destination **Any iOS Device (arm64)**.
+- [ ] **Product > Archive.** When it finishes, the Organizer opens with the new archive.
+- [ ] **Distribute App > App Store Connect > Upload**. Keep the default options (automatic signing, upload symbols).
+- [ ] After processing (usually 5 to 30 minutes), the build appears in App Store Connect under **TestFlight**. Add it to an internal testing group.
+
+The same archive from the terminal, for checking that the project builds before you open Xcode:
+
+```sh
+cd ios
+xcodebuild -workspace FITEvents.xcworkspace -scheme FITEvents-Prod \
+  -configuration Release-Prod -destination generic/platform=iOS \
+  -archivePath build/FITEvents-Prod.xcarchive archive \
+  -allowProvisioningUpdates
+```
+
+Without a team set up it fails at signing. Add `CODE_SIGNING_ALLOWED=NO` to check only that it compiles; such an archive cannot be uploaded. Section 6 uploads from the terminal with Fastlane.
