@@ -75,3 +75,73 @@ Each environment has its own icon, so testers can tell the apps apart on one pho
 - [ ] Run `yarn icons`.
 - [ ] Check `assets/icon/icon-*.svg` and a few PNGs, then rebuild each platform.
 - [ ] iOS caches icons and launch screens. If you still see the old one, delete the app from the simulator or phone and install it again.
+
+## 3. Android release build
+
+### What the repo already meets
+
+- **Target API.** Google Play requires new apps and updates to target Android 16 (API level 36) from 31 August 2026. The app sets `targetSdkVersion = 36` (and `compileSdkVersion = 37`) in `android/build.gradle`. Google raises this every year, so check the [target API requirements](https://developer.android.com/google/play/requirements/target-sdk) before each session.
+- **16 KB page size.** Apps that target Android 15 or newer and ship native code must support 16 KB memory pages on 64-bit devices ([details](https://developer.android.com/guide/practices/page-sizes)). React Native 0.87 and our native modules already do. In a checked `prodRelease` APK, all 64-bit `.so` files use 16 KB segment alignment and `zipalign -c -P 16` passes. To check it yourself after adding a native library:
+
+  ```sh
+  cd android
+  BT=~/Library/Android/sdk/build-tools/37.0.0
+  $BT/zipalign -c -P 16 -v 4 app/build/outputs/apk/prod/release/app-prod-release.apk | tail -1
+  ```
+
+  `Verification successful` means the libraries are stored aligned. Android Studio's **Build > Analyze APK** also shows an alignment warning per library, and Play Console checks it on upload.
+- **Signing.** `android/app/build.gradle` reads `android/keystore.properties`. That file and every `*.keystore` / `*.jks` file are in `.gitignore`.
+
+### Two keys, and which one you keep
+
+Google Play signs the app that users install with the **app signing key**, which Google keeps (Play App Signing, the default for new apps). You sign what you upload with your own **upload key**. If you lose the upload key, you can ask Google to reset it in Play Console; you cannot lose the app signing key, because you never hold it.
+
+### Checklist: create the upload keystore (once)
+
+- [ ] Create it outside the repo, for example in `~/keystores/`:
+
+  ```sh
+  mkdir -p ~/keystores
+  keytool -genkeypair -v -storetype PKCS12 \
+    -keystore ~/keystores/fitevents-upload.jks \
+    -alias upload -keyalg RSA -keysize 2048 -validity 10000
+  ```
+
+  `keytool` asks for a password and your name and organisation. Use the same password for the store and the key.
+- [ ] Save the keystore file and the password in your password manager. Without them you cannot publish an update until Google resets the key.
+- [ ] Copy the template and fill it in. Use an absolute path, because a relative `storeFile` is read from `android/app/`:
+
+  ```sh
+  cp android/keystore.properties.example android/keystore.properties
+  ```
+
+  ```properties
+  storeFile=/Users/<you>/keystores/fitevents-upload.jks
+  storePassword=<your password>
+  keyAlias=upload
+  keyPassword=<your password>
+  ```
+
+- [ ] `git status` must not list `keystore.properties` or the `.jks` file.
+
+### Checklist: build the release
+
+- [ ] `yarn lint && yarn typecheck && yarn test` pass.
+- [ ] Build the Play bundle and, for installing by hand, the APK:
+
+  ```sh
+  cd android
+  ./gradlew bundleProdRelease     # app/build/outputs/bundle/prodRelease/app-prod-release.aab
+  ./gradlew assembleProdRelease   # app/build/outputs/apk/prod/release/app-prod-release.apk
+  ```
+
+- [ ] Check that it is signed with your upload key, not the debug key:
+
+  ```sh
+  jarsigner -verify -verbose:summary app/build/outputs/bundle/prodRelease/app-prod-release.aab | grep CN=
+  ```
+
+  It must show your name, not `CN=Android Debug`. Without `keystore.properties`, release builds fall back to the debug key so that `yarn android --mode prodRelease` still works on a laptop, and Play rejects a bundle signed that way.
+- [ ] Optional: install the APK on a device with `adb install app/build/outputs/apk/prod/release/app-prod-release.apk`. It talks to the API in `.env.prod`.
+
+The APK is large (about 100 MB) because it carries native libraries for four CPU types. Play builds a smaller APK for each device from the bundle, so users download far less.
