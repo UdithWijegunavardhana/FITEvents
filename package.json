@@ -9,6 +9,7 @@
     "android:qa": "react-native run-android --mode qaDebug --appIdSuffix qa",
     "android:uat": "react-native run-android --mode uatDebug --appIdSuffix uat",
     "e2e": "maestro test e2e/flows",
+    "icons": "node scripts/icons.js",
     "ios": "yarn ios:dev",
     "ios:dev": "react-native run-ios --scheme FITEvents-Dev --mode Debug-Dev",
     "ios:prod": "react-native run-ios --scheme FITEvents-Prod --mode Debug-Prod",
@@ -72,6 +73,7 @@
     "prettier": "2.8.8",
     "qrcode": "1.5.4",
     "react-test-renderer": "19.2.3",
+    "sharp": "0.35.5",
     "test-renderer": "1.2.0",
     "typescript": "6.0.3"
   },

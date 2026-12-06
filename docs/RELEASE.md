@@ -51,3 +51,27 @@ Every bump adds 1 to the build number. If Android and iOS ever disagree, the scr
 - [ ] Commit (`git commit -am "release: 1.1.0 (build 2)"`), push the branch, open a pull request and merge it, as for every other change.
 - [ ] Update `main` locally (`git checkout main && git pull`), then tag the merged commit with the version: `git tag v1.1.0`. Tags starting with `v` are what the release workflow builds from (section 5).
 - [ ] Push the tag: `git push origin v1.1.0`.
+
+## 2. Icons and splash per environment
+
+Each environment has its own icon, so testers can tell the apps apart on one phone. Prod has the plain icon; the others carry a coloured band: **DEV** orange, **QA** blue, **UAT** purple.
+
+### How it works
+
+- `scripts/icons.js` draws every icon from one layout (an SVG built in code) and writes all the PNGs. Run it with `yarn icons`. The generated files are committed, so you only run it after changing the design.
+- The SVG sources it draws from are written to `assets/icon/icon-<env>.svg` for reference.
+- **Android:** flavor resource folders override `main`.
+  - `android/app/src/main/res/mipmap-*` hold the prod icon. `android/app/src/dev|qa|uat/res/mipmap-*` hold the others.
+  - Each folder has `ic_launcher.png` and `ic_launcher_round.png` (Android 7 and older) and `ic_launcher_foreground.png` (the adaptive icon, Android 8 and newer, defined once in `main/res/mipmap-anydpi-v26/`).
+  - The splash on Android 12 and newer is drawn by the system from the adaptive icon, so it shows the right band automatically. Its background is `splash_background` in `main/res/values/colors.xml`, set in `values-v31/styles.xml`. Android 11 and older show no branded splash, only a blank window while the app starts.
+- **iOS:** each build configuration picks its own assets.
+  - Icons: `Images.xcassets/AppIcon`, `AppIcon-Dev`, `AppIcon-QA`, `AppIcon-UAT`, selected by the build setting `ASSETCATALOG_COMPILER_APPICON_NAME`.
+  - Launch screen: `LaunchScreen.storyboard`, `LaunchScreen-Dev.storyboard` and so on, each showing its own `Splash-*` image on the maroon background. `Info.plist` reads the name from the build setting `LAUNCH_SCREEN_STORYBOARD`.
+  - The storyboards are written by the same script, so do not edit them in Xcode; change `scripts/icons.js` and run `yarn icons` again.
+
+### Checklist: change the icon
+
+- [ ] Edit the layout or colours in `scripts/icons.js`.
+- [ ] Run `yarn icons`.
+- [ ] Check `assets/icon/icon-*.svg` and a few PNGs, then rebuild each platform.
+- [ ] iOS caches icons and launch screens. If you still see the old one, delete the app from the simulator or phone and install it again.

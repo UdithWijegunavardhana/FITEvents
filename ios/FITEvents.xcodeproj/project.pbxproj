@@ -9,8 +9,11 @@
 /* Begin PBXBuildFile section */
 		0C80B921A6F3F58F76C31292 /* libPods-FITEvents.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-FITEvents.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		5A91FAA4C4115EBC83942055 /* LaunchScreen-QA.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 43C2791C3F94333C6DDBB770 /* LaunchScreen-QA.storyboard */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		CD3CED6AEB0F566C7C94C09A /* LaunchScreen-UAT.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 87AABCCC6CF068D869EA33F0 /* LaunchScreen-UAT.storyboard */; };
+		F84B6F1F7A0275CD433512D0 /* LaunchScreen-Dev.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 677935FD15C00A785322BD9B /* LaunchScreen-Dev.storyboard */; };
 		F942932C643CADB993407761 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -22,12 +25,15 @@
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = FITEvents/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		381350906529A7AC5C77BFE4 /* Pods-FITEvents.release-dev.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.release-dev.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.release-dev.xcconfig"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-FITEvents.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.debug.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.debug.xcconfig"; sourceTree = "<group>"; };
+		43C2791C3F94333C6DDBB770 /* LaunchScreen-QA.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = "LaunchScreen-QA.storyboard"; path = "FITEvents/LaunchScreen-QA.storyboard"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-FITEvents.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.release.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-FITEvents.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-FITEvents.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		677935FD15C00A785322BD9B /* LaunchScreen-Dev.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = "LaunchScreen-Dev.storyboard"; path = "FITEvents/LaunchScreen-Dev.storyboard"; sourceTree = "<group>"; };
 		6B53BFF2BF4E13B57558F22E /* Pods-FITEvents.debug-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.debug-prod.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.debug-prod.xcconfig"; sourceTree = "<group>"; };
 		739D3071D22BA86BCE62517F /* Pods-FITEvents.release-qa.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.release-qa.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.release-qa.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = FITEvents/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = FITEvents/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		87AABCCC6CF068D869EA33F0 /* LaunchScreen-UAT.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; name = "LaunchScreen-UAT.storyboard"; path = "FITEvents/LaunchScreen-UAT.storyboard"; sourceTree = "<group>"; };
 		88E4BDF4036A7DC82E3C1E92 /* Pods-FITEvents.debug-uat.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.debug-uat.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.debug-uat.xcconfig"; sourceTree = "<group>"; };
 		ACB0077C56F9658B859321B7 /* Pods-FITEvents.release-prod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.release-prod.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.release-prod.xcconfig"; sourceTree = "<group>"; };
 		DE028A13CD90CD99C82A9B87 /* Pods-FITEvents.debug-qa.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FITEvents.debug-qa.xcconfig"; path = "Target Support Files/Pods-FITEvents/Pods-FITEvents.debug-qa.xcconfig"; sourceTree = "<group>"; };
@@ -55,6 +61,9 @@
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				677935FD15C00A785322BD9B /* LaunchScreen-Dev.storyboard */,
+				43C2791C3F94333C6DDBB770 /* LaunchScreen-QA.storyboard */,
+				87AABCCC6CF068D869EA33F0 /* LaunchScreen-UAT.storyboard */,
 			);
 			name = FITEvents;
 			sourceTree = "<group>";
@@ -177,6 +186,9 @@
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				F942932C643CADB993407761 /* PrivacyInfo.xcprivacy in Resources */,
+				F84B6F1F7A0275CD433512D0 /* LaunchScreen-Dev.storyboard in Resources */,
+				5A91FAA4C4115EBC83942055 /* LaunchScreen-QA.storyboard in Resources */,
+				CD3CED6AEB0F566C7C94C09A /* LaunchScreen-UAT.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -348,13 +360,14 @@
 			baseConfigurationReference = E34185BBBF4FECD0595834E1 /* Pods-FITEvents.debug-dev.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events Dev";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-Dev";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-dev";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-Dev";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -380,12 +393,13 @@
 			baseConfigurationReference = 126C0E36BCD8A5F682DCFB97 /* Pods-FITEvents.release-uat.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events UAT";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-UAT";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-uat";
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-UAT";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -416,6 +430,7 @@
 				DEEP_LINK_SCHEME = fitevents;
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = LaunchScreen;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -678,13 +693,14 @@
 			baseConfigurationReference = DE028A13CD90CD99C82A9B87 /* Pods-FITEvents.debug-qa.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events QA";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-QA";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-qa";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-QA";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -784,12 +800,13 @@
 			baseConfigurationReference = 381350906529A7AC5C77BFE4 /* Pods-FITEvents.release-dev.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events Dev";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-Dev";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-dev";
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-Dev";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -896,13 +913,14 @@
 			baseConfigurationReference = 88E4BDF4036A7DC82E3C1E92 /* Pods-FITEvents.debug-uat.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events UAT";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-UAT";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-uat";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-UAT";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -935,6 +953,7 @@
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = LaunchScreen;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1116,12 +1135,13 @@
 			baseConfigurationReference = 739D3071D22BA86BCE62517F /* Pods-FITEvents.release-qa.xcconfig */;
 			buildSettings = {
 				APP_DISPLAY_NAME = "FIT Events QA";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-QA";
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEEP_LINK_SCHEME = "fitevents-qa";
 				INFOPLIST_FILE = FITEvents/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LAUNCH_SCREEN_STORYBOARD = "LaunchScreen-QA";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
