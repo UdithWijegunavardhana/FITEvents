@@ -189,3 +189,48 @@ xcodebuild -workspace FITEvents.xcworkspace -scheme FITEvents-Prod \
 ```
 
 Without a team set up it fails at signing. Add `CODE_SIGNING_ALLOWED=NO` to check only that it compiles; such an archive cannot be uploaded. Section 6 uploads from the terminal with Fastlane.
+
+## 5. GitHub Actions
+
+### What the repo already does
+
+- **`.github/workflows/ci.yml`** runs `yarn lint`, `yarn typecheck` and `yarn test` on every pull request and every push to `main`. It needs no secrets.
+- **`.github/workflows/release.yml`** runs when you push a tag that starts with `v` (section 1). It:
+  1. stops at once if any secret below is missing, so it can never fall back to the debug key;
+  2. stops if the tag does not match the version in `package.json` (tag `v1.1.0` needs version `1.1.0`);
+  3. runs lint, typecheck and tests;
+  4. writes the keystore, `android/keystore.properties` and `.env.prod` from the secrets, only on the build machine;
+  5. runs `./gradlew bundleProdRelease`;
+  6. fails if the bundle is signed with the debug key;
+  7. uploads `app-prod-release.aab` as an artifact named `fitevents-v1.1.0-aab`, kept for 30 days.
+
+### The secrets
+
+Create each one in GitHub under **Settings > Secrets and variables > Actions > New repository secret**.
+
+| Secret | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore from section 3, as one line of base64 (command below) |
+| `ANDROID_KEYSTORE_PASSWORD` | The keystore password |
+| `ANDROID_KEY_ALIAS` | The key alias, `upload` if you followed section 3 |
+| `ANDROID_KEY_PASSWORD` | The key password (the same as the keystore password if you followed section 3) |
+| `ENV_PROD` | The whole content of your `.env.prod`, pasted as several lines |
+
+### Checklist: set up (once)
+
+- [ ] Turn the keystore into base64 and copy it to the clipboard (macOS):
+
+  ```sh
+  base64 -i ~/keystores/fitevents-upload.jks | pbcopy
+  ```
+
+  On Windows (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\keystores\fitevents-upload.jks")) | Set-Clipboard`.
+- [ ] Create the five secrets above. GitHub never shows a secret again after you save it, and hides it in the logs.
+- [ ] Optional: under **Settings > Branches**, add a rule for `main` that requires the **Lint, typecheck and test** check to pass before merging.
+
+### Checklist: release a build
+
+- [ ] Cut the version and push the tag (section 1, last two steps).
+- [ ] Open the **Actions** tab and follow the **Release** run (about 15 to 20 minutes).
+- [ ] When it is green, download `fitevents-v1.1.0-aab` from the run's **Artifacts** and unzip it. Upload the `.aab` to Play Console by hand, or let Fastlane do it (section 6).
+- [ ] If the run fails on a missing secret or a tag that does not match, fix that, delete the tag (`git push --delete origin v1.1.0 && git tag -d v1.1.0`), and tag again.
