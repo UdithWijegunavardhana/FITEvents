@@ -1,6 +1,6 @@
 {
   "name": "FITEvents",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "yarn android:dev",
@@ -21,7 +21,8 @@
     "postinstall": "husky && patch-package",
     "start": "react-native start",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "version:bump": "node scripts/version.js"
   },
   "dependencies": {
     "@react-native-vector-icons/ionicons": "14.0.0",
