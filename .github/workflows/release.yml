@@ -18,11 +18,14 @@ jobs:
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       ENV_PROD: ${{ secrets.ENV_PROD }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+      SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
     steps:
-      - name: Check that the signing secrets exist
+      - name: Check that the release secrets exist
         run: |
           missing=0
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ENV_PROD; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD ENV_PROD SENTRY_AUTH_TOKEN SENTRY_ORG SENTRY_PROJECT; do
             if [ -z "${!name}" ]; then
               echo "::error::Repository secret $name is not set"
               missing=1
@@ -72,7 +75,7 @@ jobs:
           } > android/keystore.properties
           printf '%s\n' "$ENV_PROD" > .env.prod
 
-      - name: Build the bundle
+      - name: Build the bundle and upload its source map to Sentry
         working-directory: android
         run: ./gradlew bundleProdRelease --no-daemon
 

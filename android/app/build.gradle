@@ -15,6 +15,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
+apply from: new File(["node", "--print", "require.resolve('@sentry/react-native/package.json')"].execute().text.trim(), "../sentry.gradle")
+project.ext.shouldSentryAutoUploadGeneral = {
+    System.getenv("SENTRY_AUTH_TOKEN") && System.getenv("SENTRY_DISABLE_AUTO_UPLOAD") != "true"
+}
 
 /**
  * This is the configuration block to customize your React Native Android app.

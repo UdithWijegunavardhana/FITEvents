@@ -35,3 +35,7 @@ jest.mock('react-native-camera-kit', () => ({
 jest.mock('react-native-notify-kit', () =>
   require('react-native-notify-kit/jest-mock'),
 );
+
+jest.mock('@sentry/react-native', () => ({
+  init: jest.fn(),
+}));

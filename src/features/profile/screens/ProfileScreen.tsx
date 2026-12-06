@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { ThemeToggleRow } from '@/features/profile/components/ThemeToggleRow';
 import { UserCard } from '@/features/profile/components/UserCard';
 import { PROFILE_LABELS } from '@/features/profile/constants';
+import { triggerTestCrash } from '@/services/crashReporting';
 import { spacing, useColors } from '@/theme';
 
 export function ProfileScreen() {
@@ -24,6 +25,15 @@ export function ProfileScreen() {
         onPress={logout}
         style={styles.signOut}
       />
+      {__DEV__ ? (
+        <Button
+          testID="test-crash"
+          label={PROFILE_LABELS.testCrash}
+          variant="secondary"
+          onPress={triggerTestCrash}
+          style={styles.testCrash}
+        />
+      ) : null}
     </View>
   );
 }
@@ -34,5 +44,9 @@ const styles = StyleSheet.create({
   },
   signOut: {
     marginHorizontal: spacing.lg,
+  },
+  testCrash: {
+    marginHorizontal: spacing.lg,
+    marginTop: spacing.md,
   },
 });

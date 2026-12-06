@@ -200,7 +200,7 @@ Without a team set up it fails at signing. Add `CODE_SIGNING_ALLOWED=NO` to chec
   2. stops if the tag does not match the version in `package.json` (tag `v1.1.0` needs version `1.1.0`);
   3. runs lint, typecheck and tests;
   4. writes the keystore, `android/keystore.properties` and `.env.prod` from the secrets, only on the build machine;
-  5. runs `./gradlew bundleProdRelease`;
+  5. runs `./gradlew bundleProdRelease`, which also uploads the JavaScript source map to Sentry (section 7);
   6. fails if the bundle is signed with the debug key;
   7. uploads `app-prod-release.aab` as an artifact named `fitevents-v1.1.0-aab`, kept for 30 days.
 
@@ -214,7 +214,10 @@ Create each one in GitHub under **Settings > Secrets and variables > Actions > N
 | `ANDROID_KEYSTORE_PASSWORD` | The keystore password |
 | `ANDROID_KEY_ALIAS` | The key alias, `upload` if you followed section 3 |
 | `ANDROID_KEY_PASSWORD` | The key password (the same as the keystore password if you followed section 3) |
-| `ENV_PROD` | The whole content of your `.env.prod`, pasted as several lines |
+| `ENV_PROD` | The whole content of your `.env.prod`, pasted as several lines, including `SENTRY_DSN` and `SENTRY_ENVIRONMENT` (section 7) |
+| `SENTRY_AUTH_TOKEN` | A Sentry organization token (section 7) |
+| `SENTRY_ORG` | Your Sentry organization slug |
+| `SENTRY_PROJECT` | Your Sentry project slug |
 
 ### Checklist: set up (once)
 
@@ -225,7 +228,7 @@ Create each one in GitHub under **Settings > Secrets and variables > Actions > N
   ```
 
   On Windows (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\keystores\fitevents-upload.jks")) | Set-Clipboard`.
-- [ ] Create the five secrets above. GitHub never shows a secret again after you save it, and hides it in the logs.
+- [ ] Create the eight secrets above. GitHub never shows a secret again after you save it, and hides it in the logs.
 - [ ] Optional: under **Settings > Branches**, add a rule for `main` that requires the **Lint, typecheck and test** check to pass before merging.
 
 ### Checklist: release a build
@@ -317,3 +320,52 @@ Do not put them in a file inside the repo. Closing the terminal forgets them.
   ```
 
   - [ ] The build appears in App Store Connect under **TestFlight** after processing (5 to 30 minutes). Add it to an internal testing group.
+
+## 7. Crash reporting with Sentry
+
+### Why Sentry
+
+| | Sentry (`@sentry/react-native`) | Firebase Crashlytics (`@react-native-firebase/crashlytics`) |
+|---|---|---|
+| React Native 0.87, New Architecture | Supported; the SDK's changelog has New Architecture fixes and notes for 0.87 and newer | Peer range only says `>=0.60`; the iOS setup usually needs static `use_frameworks!` |
+| JavaScript crashes with Hermes | Stack traces point at the lines in `src/`, from uploaded source maps | Native crashes only are symbolicated; JavaScript frames stay minified |
+| Config per environment | One DSN string in the `.env` file | A Firebase config file per app, which must not be committed for a real project |
+
+We use `@sentry/react-native` `8.36.0`.
+
+### How it works in the repo
+
+- **Only prod and UAT report.** `src/services/crashReporting.ts` starts Sentry only when the build's `.env` file has a `SENTRY_DSN`. Leave it empty in `.env.dev` and `.env.qa`, and set it in `.env.prod` and `.env.uat`. `SENTRY_ENVIRONMENT` (`prod` or `uat`) tells the two apart in Sentry.
+- **Source maps on release builds.** A release build compiles the JavaScript to Hermes bytecode, so a crash only says "line 1, column 123456". The build therefore uploads the source map to Sentry, which turns that back into `src/features/.../File.tsx:42`.
+  - `metro.config.js` (`withSentryConfig`) stamps the bundle and its source map with the same Debug ID, so Sentry can match them.
+  - Android: `android/app/build.gradle` applies the SDK's `sentry.gradle`, which uploads after `bundle*Release` / `assemble*Release`.
+  - iOS: the **Bundle React Native code and images** build phase runs the SDK's `sentry-xcode.sh`, which uploads during a Release archive.
+  - The upload runs **only when `SENTRY_AUTH_TOKEN` is set**, so a release build on a laptop without it still works (and simply uploads nothing). With a token set, a failed upload fails the build, so a store build never ships without its source map. Debug builds never upload.
+- **Test crash button.** In debug builds (`__DEV__`), **Profile** shows **Test crash**, which throws a JavaScript error. Release builds do not show it.
+
+### Checklist: set up Sentry (once)
+
+- [ ] Create a free account at [sentry.io](https://sentry.io) and a **React Native** project named `fitevents`. Note the organization slug and the project slug from the project's URL.
+- [ ] Copy the project's **DSN** (Project Settings > Client Keys). A DSN only lets apps send events, so it is fine inside the app, but keep it in the `.env` files like the other settings.
+- [ ] Add to `.env.prod`:
+
+  ```properties
+  SENTRY_DSN=https://<key>@<id>.ingest.sentry.io/<project>
+  SENTRY_ENVIRONMENT=prod
+  ```
+
+  and to `.env.uat` the same DSN with `SENTRY_ENVIRONMENT=uat`. Leave both empty in `.env.dev` and `.env.qa`.
+- [ ] Create an **organization token** (Settings > Developer Settings > Organization Tokens). It can upload source maps, so treat it like a password: password manager, never in the repo.
+- [ ] Add `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` as GitHub secrets, and update `ENV_PROD` with the new lines (section 5).
+- [ ] For release builds on your laptop (section 3, or `fastlane android beta` / `ios beta` in section 6), export them in the terminal first:
+
+  ```sh
+  export SENTRY_AUTH_TOKEN=<token> SENTRY_ORG=<org-slug> SENTRY_PROJECT=fitevents
+  ```
+
+### Checklist: see a crash arrive
+
+- [ ] Run a UAT debug build: `yarn android:uat` or `yarn ios:uat`.
+- [ ] Open **Profile** and tap **Test crash**. In a debug build the red error screen appears; that is expected.
+- [ ] Within a minute, Sentry's **Issues** page shows `Error: Test crash from the Profile screen` with environment `uat`.
+- [ ] After the next release build with `SENTRY_AUTH_TOKEN` set, check **Settings > Source Maps** in the project. It lists the uploaded bundle with its Debug ID, and crashes from that build show `src/` file names and lines.
