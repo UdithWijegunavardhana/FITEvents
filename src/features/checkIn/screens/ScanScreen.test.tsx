@@ -12,8 +12,8 @@ import { App } from '@/app/App';
 import { logout } from '@/features/auth/redux/authSlice';
 import { toEventLinkPath } from '@/navigation/linking';
 import { store } from '@/redux/store';
-import { fixtureStoredTokens } from '../__fixtures__/auth';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureStoredTokens } from '../../../../__fixtures__/auth';
+import { fixtureEvents } from '../../../../__fixtures__/events';
 
 type Renderer = ReactTestRenderer.ReactTestRenderer | undefined;
 

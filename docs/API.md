@@ -7,7 +7,8 @@ Run: `yarn mock` → `http://localhost:3001`
 The data is loaded from `mock-server/db.json` into memory, so changes are lost when the server restarts. `yarn mock:seed` regenerates `db.json` (event dates are relative to today, so re-seed when the list gets old).
 
 Reaching it from devices:
-- Android emulator: `adb reverse tcp:3001 tcp:3001`, then use `http://localhost:3001` (or `http://10.0.2.2:3001` without reverse).
+- Android emulator: keep `http://localhost:3001` in the `.env` file. `src/api/config.ts` swaps `localhost` for `10.0.2.2` (the emulator's name for your computer) on Android, so no `adb reverse` is needed.
+- Physical Android phone: `10.0.2.2` does not work. Put your computer's LAN address in `API_BASE_URL` (for example `http://192.168.1.20:3001`). A `localhost` URL would be swapped to `10.0.2.2` on Android, so use the address, not `localhost`.
 - iOS simulator: `http://localhost:3001`.
 - Physical phone: laptop's LAN IP, same Wi-Fi.
 The base URL comes from `API_BASE_URL` in `.env.*` (S4). Until then it is hardcoded in `src/api/config.ts`.

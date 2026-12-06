@@ -73,8 +73,7 @@ The first Android build takes several minutes. Later builds are much faster.
 The app loads events from a local mock server. Start it in its own terminal and keep it running:
 
 ```sh
-yarn mock             # http://localhost:3001
-adb reverse tcp:3001 tcp:3001   # Android emulator only, once per emulator start
+yarn mock             # http://localhost:3001 (the Android emulator reaches it as 10.0.2.2 automatically)
 ```
 
 iOS simulators reach it at `localhost` directly. See [docs/API.md](docs/API.md) for the endpoints, and for `?_delay=` and `?_fail=1`, which help demo loading and error states.
@@ -133,13 +132,34 @@ On Event Detail, a bookmarked event has a **Remind me 30 min before** button. It
 - **Push notifications** are out of scope.
 - **Quick test:** an event must start more than 30 minutes from now. To see a reminder within a minute, change an event's `startsAt` on the running mock server (`PATCH /events/<id>`). Restart `yarn mock` to reset it.
 
+### Testing (from S5)
+
+**Jest and React Native Testing Library.** `yarn test` runs every `*.test.ts(x)` file, each placed next to the file it tests: unit tests for the pure logic and reducers, and component tests for screens. Component tests render through `renderWithProviders` in [test-utils/renderWithProviders.tsx](test-utils/renderWithProviders.tsx), which wraps the screen in a fresh Redux store (no sagas) and the `ThemeProvider`. Pass `preloadedState` to start from a known state, or your own `store` to spy on `dispatch`. Test data lives in `__fixtures__/`.
+
+RNTL 14 is async: `await render(...)` and `await fireEvent.press(...)`. It needs `test-renderer`, so the existing tests that still use `react-test-renderer` keep working next to it.
+
+**Maestro (end-to-end).** The flows in `e2e/flows/` drive the real dev app (`com.fitevents.dev`). `bookmark.yaml` signs in with the demo account, opens the first event, bookmarks it and checks that it shows up in the Bookmarks tab.
+
+1. Install the Maestro CLI (it needs Java 17 or newer, which you already have from the setup above):
+   - macOS: `brew tap mobile-dev-inc/tap && brew install mobile-dev-inc/tap/maestro`, or `curl -fsSL "https://get.maestro.mobile.dev" | bash`
+   - Windows: download the latest zip from the [Maestro releases](https://github.com/mobile-dev-inc/maestro/releases), extract it and add its `bin` folder to `Path`. Windows can run the Android flows only.
+   - Check it with `maestro --version`. The [install guide](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli) covers the other options.
+2. Get the app and its backend running:
+   - `yarn mock` in one terminal
+   - `yarn start` in a second terminal
+   - `yarn ios:dev` or `yarn android:dev` once, so the dev app is installed on the simulator or emulator
+3. Run the flows with `yarn e2e`. With more than one device running, Maestro picks the first one it finds. To run one flow, or to pick a device when more than one is running: `maestro test e2e/flows/bookmark.yaml --device <id>`.
+
+Every flow starts with `launchApp` and `clearState`, so it signs the app out and deletes the saved bookmarks first. Run it on a simulator or emulator, not on a phone with data you want to keep. On iOS the flow dismisses the system "Save Password?" dialog.
+
 ## Everyday commands
 
 | Command | What it does |
 |---|---|
 | `yarn lint` | ESLint (`@react-native` config) |
 | `yarn typecheck` | TypeScript, no output files |
-| `yarn test` | Jest |
+| `yarn test` | Jest unit and component tests |
+| `yarn e2e` | Maestro end-to-end flows in `e2e/flows/` (see Testing) |
 | `yarn mock` | Mock API on port 3001 |
 | `yarn mock:seed` | Regenerate `mock-server/db.json` |
 | `yarn postinstall` | Re-apply dependency patches from `patches/` (see [patches/README.md](patches/README.md)) |
@@ -165,12 +185,17 @@ src/
   services/     secure storage (Keychain)
   theme/        colours (light/dark), spacing, typography, radius
   utils/        storage (MMKV) and helpers
+(*.test.ts[x])   Jest tests, next to the file they test
+__fixtures__/   test data
+test-utils/     renderWithProviders and other test helpers
+e2e/flows/      Maestro flows
 ```
 
 Import from `src` with the `@/` alias, e.g. `import { spacing } from '@/theme';`.
 
 ## Troubleshooting
 
+- **Maestro: "Android driver did not start up in time"**: another tool is holding the emulator's UI automation connection (Android Studio's Layout Inspector or another test runner). Close it and run the flow again.
 - **`yarn` prints 1.x**: run `corepack enable` again, then open a new terminal.
 - **Android build cannot find the SDK**: check `ANDROID_HOME`, or create `android/local.properties` with `sdk.dir=<path to SDK>`.
 - **Stale Metro cache** after switching branches: `yarn start --reset-cache`.

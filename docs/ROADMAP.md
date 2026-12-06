@@ -55,13 +55,17 @@ Checkpoints:
 - Tag: `s4-end`
 
 ## S5 — Quality: testing, performance, memory
+Built on branch `s5`.
+
 Checkpoints:
-1. Jest unit tests: date formatting utils, bookmarks slice, filter logic.
-2. RNTL tests: `EventCard`, `HomeScreen` (mocked API states), Sign In form.
-3. Maestro flow: sign in → open event → bookmark → verify in Bookmarks tab.
-4. Performance: profile Home with React Native DevTools; switch to FlashList; memoisation where the profiler shows it matters.
-5. Branch `s5-leak-demo`: `LiveUpdatesScreen` with an uncleared interval, listener and module-level cache (intentionally leaky) + full-res image list. Fix on the same branch in a follow-up commit so before/after can be compared.
+1. React Native Testing Library 14.1.0 (with `test-renderer` 1.2.0, matching React 19.2) and a shared `renderWithProviders` helper (fresh Redux store without sagas, `ThemeProvider`). The existing `react-test-renderer` tests stay as they were.
+2. Jest unit tests: `getErrorMessage`, the sign-in validation rules, event filter logic, and the bookmarks and auth reducers.
+3. RNTL tests: `EventCard` (renders, bookmark press dispatches the toggle), `HomeScreen` with mocked RTK Query states (loading, error with retry, empty, data), Sign In validation errors.
+4. Maestro flow `e2e/flows/bookmark.yaml` for `com.fitevents.dev`: sign in → open the first event → bookmark → verify in the Bookmarks tab. `yarn e2e` and README instructions, including installing the Maestro CLI. Verified on the iOS Simulator and the Android emulator.
+5. Performance: `docs/PROFILING.md` (React Native DevTools steps for the demo). Home switches to FlashList 2.3.3 (New Architecture only, JS only). The profiler justified one memoisation: `React.memo` on `EventCard` with a stable `onPress`. Measured results are in the guide.
 - Tag: `s5-end`
+
+Branch `s5-leak-demo` (from `s5-end`, never merged into `main`): `LiveUpdatesScreen` with an uncleared interval, listener and module-level cache (intentionally leaky) + full-resolution image list. The fix is a follow-up commit on the same branch so before and after can be compared. `docs/MEMORY_DEMO.md` has the heap snapshot steps.
 
 ## S6 — Shipping
 Checkpoints:

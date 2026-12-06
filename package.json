@@ -8,6 +8,7 @@
     "android:prod": "react-native run-android --mode prodDebug",
     "android:qa": "react-native run-android --mode qaDebug --appIdSuffix qa",
     "android:uat": "react-native run-android --mode uatDebug --appIdSuffix uat",
+    "e2e": "maestro test e2e/flows",
     "ios": "yarn ios:dev",
     "ios:dev": "react-native run-ios --scheme FITEvents-Dev --mode Debug-Dev",
     "ios:prod": "react-native run-ios --scheme FITEvents-Prod --mode Debug-Prod",
@@ -28,6 +29,7 @@
     "@react-navigation/native": "7.5.1",
     "@react-navigation/native-stack": "7.21.0",
     "@reduxjs/toolkit": "2.14.0",
+    "@shopify/flash-list": "2.3.3",
     "react": "19.2.3",
     "react-hook-form": "7.91.0",
     "react-native": "0.87.1",
@@ -55,6 +57,7 @@
     "@react-native/jest-preset": "0.87.1",
     "@react-native/metro-config": "0.87.1",
     "@react-native/typescript-config": "0.87.1",
+    "@testing-library/react-native": "14.1.0",
     "@types/jest": "29.5.14",
     "@types/react": "19.3.0",
     "@types/react-test-renderer": "19.3.0",
@@ -68,6 +71,7 @@
     "prettier": "2.8.8",
     "qrcode": "1.5.4",
     "react-test-renderer": "19.2.3",
+    "test-renderer": "1.2.0",
     "typescript": "6.0.3"
   },
   "engines": {

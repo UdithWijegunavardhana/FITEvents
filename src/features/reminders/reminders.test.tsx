@@ -16,8 +16,8 @@ import {
 } from '@/features/bookmarks/redux/bookmarksSlice';
 import type { FitEvent } from '@/features/events/types';
 import { store } from '@/redux/store';
-import { fixtureStoredTokens } from '../__fixtures__/auth';
-import { fixtureEvents } from '../__fixtures__/events';
+import { fixtureStoredTokens } from '../../../__fixtures__/auth';
+import { fixtureEvents } from '../../../__fixtures__/events';
 
 type Renderer = ReactTestRenderer.ReactTestRenderer | undefined;
 
