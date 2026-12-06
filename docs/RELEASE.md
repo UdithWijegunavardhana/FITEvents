@@ -234,3 +234,86 @@ Create each one in GitHub under **Settings > Secrets and variables > Actions > N
 - [ ] Open the **Actions** tab and follow the **Release** run (about 15 to 20 minutes).
 - [ ] When it is green, download `fitevents-v1.1.0-aab` from the run's **Artifacts** and unzip it. Upload the `.aab` to Play Console by hand, or let Fastlane do it (section 6).
 - [ ] If the run fails on a missing secret or a tag that does not match, fix that, delete the tag (`git push --delete origin v1.1.0 && git tag -d v1.1.0`), and tag again.
+
+## 6. Fastlane: upload to testers
+
+[Fastlane](https://docs.fastlane.tools) uploads a build to the stores from the terminal. The repo has two lanes, both for the prod app:
+
+| Command | What it does |
+|---|---|
+| `fastlane android beta` | Builds `bundleProdRelease` and uploads it to the Play **internal testing** track |
+| `fastlane android beta aab:<path>` | Uploads an AAB you already have, such as the one from the release workflow (section 5), without building |
+| `fastlane ios beta` | Archives `FITEvents-Prod` (`Release-Prod`) and uploads it to **TestFlight** |
+
+The lanes live in `fastlane/Fastfile`. They read every secret from environment variables and stop with a clear message if one is missing. The Android lane also stops if `android/keystore.properties` is missing, so it never uploads a debug-signed build. Neither lane changes the version: bump it first (section 1).
+
+### Checklist: install Fastlane (once)
+
+Fastlane needs Ruby 3.2 or newer. It has its own `fastlane/Gemfile` (fastlane `2.242.0`), so the Ruby that CocoaPods uses (root `Gemfile`) does not change.
+
+- [ ] Install Ruby 3.2 or newer:
+  - macOS: `brew install ruby`, then put it first on your `PATH`: `echo 'export PATH="/opt/homebrew/opt/ruby/bin:$PATH"' >> ~/.zshrc` and open a new terminal. `ruby -v` must show 3.2 or newer.
+  - Windows: install Ruby+Devkit 3.4 from [RubyInstaller](https://rubyinstaller.org). Only the Android lane works on Windows.
+- [ ] From the repo root, tell Bundler to use the Fastlane Gemfile and install it:
+
+  ```sh
+  export BUNDLE_GEMFILE=fastlane/Gemfile      # Windows PowerShell: $env:BUNDLE_GEMFILE="fastlane/Gemfile"
+  bundle install
+  bundle exec fastlane lanes                  # lists android beta and ios beta
+  ```
+
+  Every `bundle exec fastlane` command below expects `BUNDLE_GEMFILE` to be set in the same terminal.
+
+### Checklist: Play Console access for Android (once)
+
+- [ ] The app `com.fitevents` exists in Play Console (section 3), and you uploaded the **first** bundle by hand: **Test and release > Testing > Internal testing > Create new release**. Google's API cannot create the very first release of an app.
+- [ ] In [Google Cloud Console](https://console.cloud.google.com), create a project (or use one), enable the **Google Play Android Developer API**, create a **service account**, and under **Keys > Add key > JSON** download its key. Keep it next to your keystore, for example `~/keystores/play-service-account.json`, never in the repo.
+- [ ] In Play Console, **Users and permissions > Invite new users**: enter the service account's email address, give it access to FIT Events with **Release to testing tracks**, and send the invitation.
+
+### Checklist: App Store Connect access for iOS (once)
+
+- [ ] Signing works in Xcode and you archived once by hand (section 4).
+- [ ] In App Store Connect, **Users and Access > Integrations > App Store Connect API > Team Keys**, generate a key with the **App Manager** role. Note the **Key ID** and the **Issuer ID**, and download the `.p8` file. It can be downloaded only once, so keep it next to your keystore.
+
+### The environment variables
+
+| Variable | Lane | Value |
+|---|---|---|
+| `PLAY_SERVICE_ACCOUNT_JSON` | android | The content of the service account JSON key |
+| `PLAY_RELEASE_STATUS` | android, optional | `completed` (default). Use `draft` while the app has never been published; Play refuses `completed` for a draft app. |
+| `APP_STORE_CONNECT_API_KEY_ID` | ios | The Key ID |
+| `APP_STORE_CONNECT_API_ISSUER_ID` | ios | The Issuer ID |
+| `APP_STORE_CONNECT_API_KEY_CONTENT` | ios | The `.p8` file as base64 |
+
+Set them in the terminal you release from, reading the files instead of pasting secrets:
+
+```sh
+export PLAY_SERVICE_ACCOUNT_JSON="$(cat ~/keystores/play-service-account.json)"
+export PLAY_RELEASE_STATUS=draft
+
+export APP_STORE_CONNECT_API_KEY_ID=ABC123DEFG
+export APP_STORE_CONNECT_API_ISSUER_ID=00000000-0000-0000-0000-000000000000
+export APP_STORE_CONNECT_API_KEY_CONTENT="$(base64 -i ~/keystores/AuthKey_ABC123DEFG.p8)"
+```
+
+Do not put them in a file inside the repo. Closing the terminal forgets them.
+
+### Checklist: send a build to testers
+
+- [ ] Bump the version (section 1) and make sure `git status` is clean.
+- [ ] Android:
+
+  ```sh
+  bundle exec fastlane android beta
+  ```
+
+  Or, with the AAB from the release workflow: `bundle exec fastlane android beta aab:~/Downloads/app-prod-release.aab`.
+  - [ ] In Play Console, **Internal testing** shows the new version. If you uploaded it as `draft`, open the release and roll it out.
+  - [ ] Add testers' Google accounts under **Internal testing > Testers** and send them the opt-in link.
+- [ ] iOS (macOS only):
+
+  ```sh
+  bundle exec fastlane ios beta
+  ```
+
+  - [ ] The build appears in App Store Connect under **TestFlight** after processing (5 to 30 minutes). Add it to an internal testing group.

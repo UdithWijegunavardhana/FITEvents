@@ -1,0 +1,61 @@
+ROOT = File.expand_path('..', __dir__)
+
+def env!(name)
+  value = ENV.fetch(name, '')
+  UI.user_error!("Set the environment variable #{name} first. See docs/RELEASE.md, section 6.") if value.empty?
+  value
+end
+
+platform :android do
+  desc 'Build the prod bundle and upload it to the Play internal testing track'
+  lane :beta do |options|
+    json_key = env!('PLAY_SERVICE_ACCOUNT_JSON')
+    aab = options[:aab]
+
+    unless aab
+      keystore_properties = File.join(ROOT, 'android', 'keystore.properties')
+      UI.user_error!('android/keystore.properties is missing, so the build would use the debug key. See docs/RELEASE.md, section 3.') unless File.exist?(keystore_properties)
+
+      gradle(project_dir: 'android', task: 'bundle', flavor: 'prod', build_type: 'Release')
+      aab = lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH]
+    end
+
+    upload_to_play_store(
+      json_key_data: json_key,
+      track: 'internal',
+      aab: File.expand_path(aab, ROOT),
+      release_status: ENV.fetch('PLAY_RELEASE_STATUS', 'completed'),
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
+
+platform :ios do
+  desc 'Archive the prod app and upload it to TestFlight'
+  lane :beta do
+    api_key = app_store_connect_api_key(
+      key_id: env!('APP_STORE_CONNECT_API_KEY_ID'),
+      issuer_id: env!('APP_STORE_CONNECT_API_ISSUER_ID'),
+      key_content: env!('APP_STORE_CONNECT_API_KEY_CONTENT'),
+      is_key_content_base64: true
+    )
+
+    build_app(
+      workspace: 'ios/FITEvents.xcworkspace',
+      scheme: 'FITEvents-Prod',
+      configuration: 'Release-Prod',
+      export_method: 'app-store',
+      output_directory: 'ios/build/fastlane',
+      xcargs: '-allowProvisioningUpdates'
+    )
+
+    upload_to_testflight(
+      api_key: api_key,
+      skip_waiting_for_build_processing: true
+    )
+  end
+end
